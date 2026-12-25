@@ -1,14 +1,19 @@
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import "./MainLayout.css";
+import SidePanel from "./sidePanel/sidePanel";
 
+import "./MainLayout.css";
 
 function MainLayout({ children }) {
     return (
-        <div className="site-shell">
-            <Header />
-            {children}
-            <Footer />
+        <div className="site-layout">
+            <div className="site-main-panel">
+                <Header />
+                {children}
+                <Footer />
+            </div>
+
+            <SidePanel />
         </div>
     );
 }
