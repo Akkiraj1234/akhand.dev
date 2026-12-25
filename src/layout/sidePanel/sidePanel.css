@@ -386,32 +386,57 @@
 }
 
 
+
+
 .sidePanel-action-button {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
 
     margin: 0 15px;
-    padding: 11px 13px;
+    padding: 12px 14px;
 
     color: var(--sidebar-text);
-    background: rgba(185, 154, 239, 0.06);
-    border: 1px solid rgba(185, 154, 239, 0.12);
-    border-radius: 10px;
+    background: linear-gradient(
+        120deg,
+        #302641,
+        #292137
+    );
+
+    border: 1px solid rgba(185, 154, 239, 0.22);
+    border-radius: 12px;
 
     font-family: 'Nunito Sans', sans-serif;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
 
-    transition: all 0.25s ease;
+    box-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .sidePanel-action-button:hover {
-    background: rgba(185, 154, 239, 0.11);
-    border-color: rgba(185, 154, 239, 0.3);
-    transform: translateY(-1px);
+    background: linear-gradient(
+        120deg,
+        #382c49,
+        #30243e
+    );
+
+    border-color: rgba(185, 154, 239, 0.4);
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 5px 16px rgba(0, 0, 0, 0.2),
+        0 0 12px rgba(185, 154, 239, 0.07);
 }
 
 .sidePanel-action-label {
@@ -425,20 +450,32 @@
     align-items: center;
     justify-content: center;
 
-    width: 27px;
-    height: 27px;
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
 
     color: var(--sidebar-accent);
     background: rgba(185, 154, 239, 0.10);
-    border-radius: 8px;
+    border: 1px solid rgba(185, 154, 239, 0.12);
+    border-radius: 9px;
 
-    font-size: 15px;
-    transition: transform 0.25s ease;
+    font-size: 16px;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
 }
 
 .sidePanel-action-button:hover .sidePanel-action-icon {
     transform: translate(2px, -2px);
+    background: rgba(185, 154, 239, 0.17);
 }
+
+.sidePanel-action-button:focus-visible {
+    outline: 2px solid var(--sidebar-accent);
+    outline-offset: 3px;
+}
+
 
 
 
@@ -504,4 +541,53 @@
     line-height: 1.3;
     letter-spacing: 0.3px;
     opacity: 0.85;
+}
+
+
+.sidePanel-socials {
+    margin: 0 15px;
+    min-width: 0;
+}
+
+.sidePanel-socials-content {
+    display: flex;
+    gap: 11px;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 3px 0; /* room for the hover lift */
+    scrollbar-width: none;
+}
+
+.sidePanel-socials-content::-webkit-scrollbar {
+    display: none;
+}
+
+.sidePanel-social-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 9px 15px;
+
+    color: var(--sidebar-muted);
+    background: rgba(185, 154, 239, 0.045);
+    border: 1px solid rgba(185, 154, 239, 0.10);
+    border-radius: 12px;
+
+    transition: all 0.2s ease;
+}
+
+.sidePanel-social-button svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.sidePanel-social-button:hover {
+    color: var(--sidebar-accent);
+    background: rgba(185, 154, 239, 0.10);
+    border-color: rgba(185, 154, 239, 0.25);
+    transform: translateY(-2px);
 }
