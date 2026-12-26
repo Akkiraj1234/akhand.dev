@@ -1,0 +1,147 @@
+.navigation-rail {
+    position: relative;
+    z-index: 200;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 72px;
+    height: 100%;
+    padding: 20px 0;
+
+    box-sizing: border-box;
+
+    background: var(--paper);
+    border-right: 1px solid var(--line);
+}
+
+/* Logo */
+
+.navigation-rail-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+}
+
+.navigation-rail-logo img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+/* Navigation */
+
+.navigation-rail-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    margin-top: 42px;
+}
+
+.navigation-rail-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    text-decoration: none;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.navigation-rail-link svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.8;
+}
+
+.navigation-rail-link:hover {
+    color: var(--ink);
+    background: var(--soft);
+    transform: translateY(-1px);
+}
+
+/* Active navigation */
+
+.navigation-rail-link.active {
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.navigation-rail-link.active::before {
+    content: "";
+
+    position: absolute;
+    left: -14px;
+
+    width: 3px;
+    height: 20px;
+
+    background: var(--accent);
+    border-radius: 0 4px 4px 0;
+}
+
+/* Bottom section */
+
+.navigation-rail-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: auto;
+}
+
+.navigation-rail-theme {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease;
+}
+
+.navigation-rail-theme:hover {
+    color: var(--ink);
+    background: var(--soft);
+}
+
+.navigation-rail-theme svg {
+    width: 21px;
+    height: 21px;
+}

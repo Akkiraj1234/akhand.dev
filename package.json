@@ -10,6 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "lucide-preact": "^1.96.0",
     "preact": "^10.29.1"
   },
   "devDependencies": {
